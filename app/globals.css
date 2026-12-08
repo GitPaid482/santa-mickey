@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-velvet: #a3162a;
+  --color-velvet-deep: #7c0f1f;
+  --color-snow: #f4f8fa;
+  --color-coal: #1b1716;
+  --color-brass: #dba844;
+  --color-pine: #14463a;
+  --color-ink: #26211f;
+  --font-display: var(--font-alfa);
+  --font-sans: var(--font-roboto-slab);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
+}
+
+body {
+  background: var(--color-snow);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  /* Dark ring outside a white ring, so focus shows on both light and dark sections */
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.snowflake {
+  position: absolute;
+  top: -1rem;
+  border-radius: 9999px;
+  background: #fff;
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(2rem, 110vh, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .snowflake {
+    display: none;
+  }
+}
+
+/* Grown-up gate: shown to everyone until they say they are a grown-up (see components/GrownUpGate.tsx). */
+html[data-grown-up] .grown-up-gate {
+  display: none;
+}
+
+html:not([data-grown-up]) body {
+  overflow: hidden;
+}
+
+/* The striped shop awning across the top of the page. Hard-edged stripes, not a fade. */
+.awning {
+  height: 2.75rem;
+  background: repeating-linear-gradient(90deg, var(--color-velvet) 0 2.75rem, #fff 2.75rem 5.5rem);
+  border-bottom: 5px solid var(--color-coal);
+}
